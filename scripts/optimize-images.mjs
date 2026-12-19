@@ -23,13 +23,16 @@ let optimizedBytes = 0
 
 for (const filePath of pngFiles) {
   const outputPath = filePath.replace(/\.png$/i, '.webp')
-  const source = await sharp(filePath)
-    .resize({ width: 2000, withoutEnlargement: true })
-    .webp({ quality: 82, effort: 5 })
-    .toBuffer()
-  await writeFile(outputPath, source)
+  const relativePath = path.relative(imageRoot, filePath).replace(/\\/g, '/')
+  const isBanner = /(^|\/)(.*-banner\.png$)/i.test(relativePath)
+  const maxWidth = isBanner ? 1600 : 1200
+  const pipeline = sharp(filePath).resize({ width: maxWidth, withoutEnlargement: true })
+  const webp = await pipeline.clone().webp({ quality: 76, effort: 5 }).toBuffer()
+  const avif = await pipeline.clone().avif({ quality: 55, effort: 5 }).toBuffer()
+  await writeFile(outputPath, webp)
+  await writeFile(outputPath.replace(/\.webp$/i, '.avif'), avif)
   originalBytes += (await stat(filePath)).size
-  optimizedBytes += source.byteLength
+  optimizedBytes += webp.byteLength + avif.byteLength
 }
 
 const logo = await sharp(path.join(imageRoot, 'nursery-logo.png'))
@@ -50,5 +53,5 @@ iconHeader.writeUInt32LE(logo.byteLength, 14)
 iconHeader.writeUInt32LE(iconHeader.byteLength, 18)
 await writeFile(path.resolve('public/favicon.ico'), Buffer.concat([iconHeader, logo]))
 
-console.log(`Created ${pngFiles.length} WebP images and favicon.ico.`)
-console.log(`Source images: ${(originalBytes / 1024 / 1024).toFixed(1)} MiB; WebP: ${(optimizedBytes / 1024 / 1024).toFixed(1)} MiB.`)
+console.log(`Created ${pngFiles.length} WebP/AVIF image pairs and favicon.ico.`)
+console.log(`Source images: ${(originalBytes / 1024 / 1024).toFixed(1)} MiB; optimized: ${(optimizedBytes / 1024 / 1024).toFixed(1)} MiB.`)

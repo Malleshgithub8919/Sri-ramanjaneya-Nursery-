@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Leaf, Sprout, Sun, Droplets, MapPin, Phone, C
 import { PageIntro, Reveal, ImageBand } from '../components/Shared'
 import { gallery, articles, branches } from '../data/content'
 import { waLink } from '../components/Layout'
+import { OptimizedImage } from '../components/OptimizedImage'
 export function About(){
  const offerings=[
   {title:'Fruit Plants',text:'A variety of fruit-bearing plants for homes, farms and gardens.'},
@@ -16,7 +17,7 @@ export function About(){
   <PageIntro image="/images/about-banner.png" eyebrow="Our roots" title={<>A passion for plants.<br/><em>A love for life.</em></>} description="Quality plants, honest guidance and a commitment to help every space grow greener."/>
   <section className="section-pad">
    <div className="container-site grid md:grid-cols-2 gap-14 items-center">
-    <Reveal><div className="image-wrap aspect-4/3 max-h-147.5"><img className="plant-image object-contain!" src="/images/about-nursery.webp" alt="Sri Ramanjaneya Nursery sign and plant fields" loading="lazy" decoding="async"/></div></Reveal>
+    <Reveal><div className="image-wrap aspect-4/3 max-h-147.5"><OptimizedImage className="plant-image object-contain!" src="/images/about-nursery.webp" alt="Sri Ramanjaneya Nursery sign and plant fields"/></div></Reveal>
     <Reveal>
      <p className="eyebrow">Growing Nature, Creating Green Futures</p>
      <h2 className="serif text-4xl md:text-5xl text-[#234b35] mt-4 leading-tight">Growing greener spaces, one plant at a time.</h2>
@@ -72,7 +73,7 @@ export function Gardening(){
   <PageIntro image="/images/gardening/gardening-01.png" eyebrow="Grow with confidence" title={<>Good things grow<br/>with <em>care.</em></>} description="A few simple habits can make gardening more joyful. Start with these practical tips for a healthier, happier garden."/>
   <section className="section-pad"><div className="container-site"><div className="grid sm:grid-cols-2 gap-5">{tips.map((t,i)=><Reveal key={t.title} delay={i*.06}>
    <div className="bg-[#f0f2eb] h-full overflow-hidden rounded-sm">
-    <div className="image-wrap aspect-16/10"><img src={t.image.replace(/\.png$/i,'.webp')} alt="" aria-hidden="true" loading="lazy" decoding="async" className="plant-image"/></div>
+    <div className="image-wrap aspect-16/10"><OptimizedImage src={t.image.replace(/\.png$/i,'.webp')} alt="" aria-hidden="true" className="plant-image"/></div>
     <div className="p-8 md:p-10">
      <span className="w-12 h-12 rounded-full bg-white text-[#67816a] grid place-items-center"><t.icon size={22}/></span>
      <h2 className="serif text-2xl text-[#234b35] mt-6">{t.title}</h2>
@@ -84,7 +85,7 @@ export function Gardening(){
   <section className="py-16"><div className="container-site text-center"><p className="eyebrow">Need a little help?</p><h2 className="serif text-3xl md:text-4xl text-[#234b35] mt-3">Let’s talk about your garden.</h2><a href={waLink('Hello, I would like some gardening advice.')} className="btn-primary mt-7">Ask us on WhatsApp <ArrowUpRight size={15}/></a></div></section>
  </>
 }
-export function Gallery(){const [selected,setSelected]=useState(null);const triggerRef=useRef(null);const closeRef=useRef(null);useEffect(()=>{if(!selected){triggerRef.current?.focus();return}closeRef.current?.focus();const closeOnEscape=(event)=>{if(event.key==='Escape')setSelected(null)};window.addEventListener('keydown',closeOnEscape);return()=>window.removeEventListener('keydown',closeOnEscape)},[selected]);return <><PageIntro image="/images/gallery-banner.png" eyebrow="A visual diary" title={<>A world in<br/><em>full bloom.</em></>} description="A little inspiration for your next green corner. Browse these garden and plant moments."/><section className="section-pad"><div className="container-site"><div className="columns-2 md:columns-3 gap-4 space-y-4">{gallery.map((src,i)=><Reveal key={src} delay={(i%3)*.05}><button type="button" aria-label={`View nursery and garden photo ${i+1}`} onClick={(event)=>{triggerRef.current=event.currentTarget;setSelected(src)}} className="image-wrap w-full block break-inside-avoid rounded-sm"><img src={src} alt={`Nursery and garden photograph ${i+1}`} loading="lazy" decoding="async" className="plant-image h-auto min-h-47.5"/></button></Reveal>)}</div></div></section>{selected&&<div className="fixed inset-0 z-80 bg-[#10251b]/95 p-5 grid place-items-center" role="dialog" aria-modal="true" aria-label="Gallery image" onClick={(event)=>{if(event.target===event.currentTarget)setSelected(null)}}><button ref={closeRef} type="button" aria-label="Close image" className="absolute top-6 right-6 text-white" onClick={()=>setSelected(null)}><X size={28}/></button><img src={selected} alt="Selected nursery and garden photograph" className="max-w-full max-h-[85vh] object-contain"/></div>}</>}
+export function Gallery(){const [selected,setSelected]=useState(null);const triggerRef=useRef(null);const closeRef=useRef(null);useEffect(()=>{if(!selected){triggerRef.current?.focus();return}closeRef.current?.focus();const closeOnEscape=(event)=>{if(event.key==='Escape')setSelected(null)};window.addEventListener('keydown',closeOnEscape);return()=>window.removeEventListener('keydown',closeOnEscape)},[selected]);return <><PageIntro image="/images/gallery-banner.png" eyebrow="A visual diary" title={<>A world in<br/><em>full bloom.</em></>} description="A little inspiration for your next green corner. Browse these garden and plant moments."/><section className="section-pad"><div className="container-site"><div className="columns-2 md:columns-3 gap-4 space-y-4">{gallery.map((src,i)=><Reveal key={src} delay={(i%3)*.05}><button type="button" aria-label={`View nursery and garden photo ${i+1}`} onClick={(event)=>{triggerRef.current=event.currentTarget;setSelected(src)}} className="image-wrap w-full block break-inside-avoid rounded-sm"><OptimizedImage src={src} alt={`Nursery and garden photograph ${i+1}`} className="plant-image h-auto min-h-47.5"/></button></Reveal>)}</div></div></section>{selected&&<div className="fixed inset-0 z-80 bg-[#10251b]/95 p-5 grid place-items-center" role="dialog" aria-modal="true" aria-label="Gallery image" onClick={(event)=>{if(event.target===event.currentTarget)setSelected(null)}}><button ref={closeRef} type="button" aria-label="Close image" className="absolute top-6 right-6 text-white" onClick={()=>setSelected(null)}><X size={28}/></button><OptimizedImage src={selected} alt="Selected nursery and garden photograph" loading="eager" className="max-w-full max-h-[85vh] object-contain"/></div>}</>}
 export function Blog(){
  return <>
   <PageIntro image="/images/blog/blog-04.png" eyebrow="The garden journal" title={<>A little knowledge.<br/><em>A lot of growth.</em></>} description="Ideas, tips and simple inspiration to help you make more room for nature."/>
@@ -93,7 +94,7 @@ export function Blog(){
     {articles.map((article,index)=><Reveal key={article.slug} delay={index*.06}>
      <article>
       <Link to={`/blog/${article.slug}`} className="group block">
-       <div className="image-wrap aspect-5/4"><img className="plant-image" src={article.image} alt="" loading="lazy" decoding="async"/></div>
+       <div className="image-wrap aspect-5/4"><OptimizedImage className="plant-image" src={article.image} alt=""/></div>
        <p className="eyebrow mt-5">{article.category}</p>
        <h2 className="serif text-2xl text-[#234b35] leading-snug mt-2 group-hover:text-[#8b774e]">{article.title}</h2>
        <p className="text-sm text-[#78847a] leading-6 mt-3">{article.excerpt}</p>
