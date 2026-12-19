@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.sriramanjaneyanursery.com/sitemap.xml
+
+Sitemap: https://sri-ramanjaneya-nursery-five.vercel.app/sitemap.xml

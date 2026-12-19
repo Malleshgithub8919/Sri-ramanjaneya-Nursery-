@@ -1,38 +1,117 @@
+const toWebp = (path) => path.replace(/\.png$/i, '.webp')
+
 export const plants = [
- {id:1,name:'Desert Rose',category:'Flowering Plants',tag:'Garden favourite',price:'Enquire for price',image:'/images/plants/plant-01.png',desc:'A colourful flowering shrub with thick sculptural stems and attractive blooms.'},
- {id:2,name:'Red Desert Rose',category:'Flowering Plants',tag:'Bright colour',price:'Enquire for price',image:'/images/plants/plant-02.png',desc:'A striking red-flowered desert rose suited to sunny gardens and pots.'},
+ {id:1,name:'Desert Rose',category:'Flowering Plants',categories:['Outdoor Plants'],tag:'Garden favourite',price:'Enquire for price',image:'/images/plants/plant-01.png',desc:'A colourful flowering shrub with thick sculptural stems and attractive blooms.'},
+ {id:2,name:'Red Desert Rose',category:'Flowering Plants',categories:['Outdoor Plants'],tag:'Bright colour',price:'Enquire for price',image:'/images/plants/plant-02.png',desc:'A striking red-flowered desert rose suited to sunny gardens and pots.'},
  {id:3,name:'Calathea Plant',category:'Indoor Plants',tag:'Decorative foliage',price:'Enquire for price',image:'/images/plants/plant-03.png',desc:'A decorative foliage plant with beautifully patterned leaves.'},
- {id:4,name:'Double Adenium',category:'Flowering Plants',tag:'Layered blooms',price:'Enquire for price',image:'/images/plants/plant-04.png',desc:'A double-flowered Adenium variety with rich pink and white petals.'},
+ {id:4,name:'Double Adenium',category:'Flowering Plants',categories:['Outdoor Plants'],tag:'Layered blooms',price:'Enquire for price',image:'/images/plants/plant-04.png',desc:'A double-flowered Adenium variety with rich pink and white petals.'},
  {id:5,name:'Purple Prayer Plant',category:'Indoor Plants',tag:'Colourful foliage',price:'Enquire for price',image:'/images/plants/plant-05.png',desc:'A compact ornamental plant with deep green and purple leaves.'},
  {id:6,name:'Adenium Bonsai',category:'Ornamental Plants',tag:'Sculptural plant',price:'Enquire for price',image:'/images/plants/plant-06.png',desc:'A sculptural Adenium bonsai with flowering branches and a strong trunk form.'},
  {id:7,name:'Variegated Calathea',category:'Indoor Plants',tag:'Statement foliage',price:'Enquire for price',image:'/images/plants/plant-07.png',desc:'A striking variegated foliage plant for bright indoor and shaded outdoor spaces.'},
  {id:8,name:'Adenium Collection',category:'Flowering Plants',tag:'Nursery selection',price:'Enquire for price',image:'/images/plants/plant-08.png',desc:'A healthy selection of flowering Adenium plants for pots and gardens.'},
- {id:9,name:'Mango Sapling',category:'Fruit Plants',tag:'Garden classic',price:'Enquire for price',image:'/images/plants/plant-09.png',desc:'Young mango plants ready for home gardens and larger planting areas.'},
+ {id:9,name:'Mango Sapling',category:'Fruit Plants',categories:['Outdoor Plants'],tag:'Garden classic',price:'Enquire for price',image:'/images/plants/plant-09.png',desc:'Young mango plants ready for home gardens and larger planting areas.'},
  {id:10,name:'Anthurium',category:'Flowering Plants',tag:'Indoor flowering',price:'Enquire for price',image:'/images/plants/plant-10.png',desc:'A glossy-leaved flowering plant with vibrant red blooms.'},
  {id:11,name:'Red Adenium',category:'Flowering Plants',tag:'Sun loving',price:'Enquire for price',image:'/images/plants/plant-11.png',desc:'A sun-loving Adenium variety with bright red flowers.'},
- {id:12,name:'Dragon Fruit Cactus',category:'Fruit Plants',tag:'Fruit plant',price:'Enquire for price',image:'/images/plants/plant-12.png',desc:'An attractive climbing cactus that can produce delicious dragon fruit.'},
+ {id:12,name:'Dragon Fruit Cactus',category:'Fruit Plants',categories:['Outdoor Plants'],tag:'Fruit plant',price:'Enquire for price',image:'/images/plants/plant-12.png',desc:'An attractive climbing cactus that can produce delicious dragon fruit.'},
  {id:13,name:'Adenium Bonsai',category:'Ornamental Plants',tag:'Bonsai variety',price:'Enquire for price',image:'/images/plants/plant-13.png',desc:'A flowering bonsai-style Adenium with a beautifully shaped canopy.'},
- {id:14,name:'Rose Garden Plants',category:'Flowering Plants',tag:'Garden favourite',price:'Enquire for price',image:'/images/plants/plant-14.png',desc:'Healthy rose plants with colourful blooms for beds and pots.'},
+ {id:14,name:'Rose Garden Plants',category:'Flowering Plants',categories:['Outdoor Plants'],tag:'Garden favourite',price:'Enquire for price',image:'/images/plants/plant-14.png',desc:'Healthy rose plants with colourful blooms for beds and pots.'},
  {id:15,name:'Adenium Nursery Plants',category:'Flowering Plants',tag:'Nursery selection',price:'Enquire for price',image:'/images/plants/plant-15.png',desc:'A range of Adenium plants grown for sunny outdoor displays.'},
- {id:16,name:'Red Impatiens',category:'Flowering Plants',tag:'Colourful blooms',price:'Enquire for price',image:'/images/plants/plant-16.png',desc:'Compact flowering plants that add vivid colour to pots and borders.'},
+ {id:16,name:'Red Impatiens',category:'Flowering Plants',categories:['Outdoor Plants'],tag:'Colourful blooms',price:'Enquire for price',image:'/images/plants/plant-16.png',desc:'Compact flowering plants that add vivid colour to pots and borders.'},
  {id:17,name:'Potted Cactus',category:'Indoor Plants',tag:'Easy care',price:'Enquire for price',image:'/images/plants/plant-17.png',desc:'Low-maintenance ornamental cactus plants suitable for bright spaces.'},
- {id:18,name:'Dragon Fruit Plants',category:'Fruit Plants',tag:'Climbing cactus',price:'Enquire for price',image:'/images/plants/plant-18.png',desc:'Healthy dragon fruit plants arranged for nursery and garden supply.'},
- {id:19,name:'Clusia Plant',category:'Avenue Plants',tag:'Landscape plant',price:'Enquire for price',image:'/images/plants/plant-19.png',desc:'A hardy green foliage plant suited to outdoor and landscape planting.'},
- {id:20,name:'Areca Palm',category:'Avenue Plants',tag:'Green foliage',price:'Enquire for price',image:'/images/plants/plant-20.png',desc:'A graceful palm with lush green fronds for gardens and landscape areas.'},
- {id:21,name:'Yellow Chrysanthemum',category:'Flowering Plants',tag:'Seasonal blooms',price:'Enquire for price',image:'/images/plants/plant-21.png',desc:'Bright yellow flowering plants that bring cheerful colour to gardens.'},
+ {id:18,name:'Dragon Fruit Plants',category:'Fruit Plants',categories:['Outdoor Plants'],tag:'Climbing cactus',price:'Enquire for price',image:'/images/plants/plant-18.png',desc:'Healthy dragon fruit plants arranged for nursery and garden supply.'},
+ {id:19,name:'Clusia Plant',category:'Avenue Plants',categories:['Outdoor Plants'],tag:'Landscape plant',price:'Enquire for price',image:'/images/plants/plant-19.png',desc:'A hardy green foliage plant suited to outdoor and landscape planting.'},
+ {id:20,name:'Areca Palm',category:'Avenue Plants',categories:['Outdoor Plants'],tag:'Green foliage',price:'Enquire for price',image:'/images/plants/plant-20.png',desc:'A graceful palm with lush green fronds for gardens and landscape areas.'},
+ {id:21,name:'Yellow Chrysanthemum',category:'Flowering Plants',categories:['Outdoor Plants'],tag:'Seasonal blooms',price:'Enquire for price',image:'/images/plants/plant-21.png',desc:'Bright yellow flowering plants that bring cheerful colour to gardens.'},
  {id:22,name:'Aglaonema',category:'Indoor Plants',tag:'Air purifying',price:'Enquire for price',image:'/images/plants/plant-22.png',desc:'An attractive indoor foliage plant with broad green patterned leaves.'},
 ]
+plants.forEach((plant) => { plant.image = toWebp(plant.image) })
 export const branches = [
- {name:'Veeravaram',note:'Main nursery branch',icon:'01'},
- {name:'Dulla',note:'Plant selection & supply',icon:'02'},
- {name:'Muramunda',note:'Garden plants & advice',icon:'03'},
- {name:'Editha',note:'Fruit & avenue varieties',icon:'04'},
+ {name:'Veeravaram',icon:'01'},
+ {name:'Dulla',icon:'02'},
+ {name:'Muramunda',icon:'03'},
+ {name:'Editha',icon:'04'},
 ]
 export const articles = [
- {title:'Summer care for healthy nursery plants',category:'Plant Care',date:'Garden Journal',image:'/images/blog/blog-01.png',excerpt:'Simple watering, shade and soil habits that help your plants stay healthy in warmer months.'},
- {title:'Growing strong flowering plants',category:'Garden Ideas',date:'Garden Journal',image:'/images/blog/blog-02.png',excerpt:'Explore practical ways to grow colourful flowering plants in pots and garden beds.'},
- {title:'Choosing indoor plants for your home',category:'How To',date:'Garden Journal',image:'/images/blog/blog-03.png',excerpt:'Learn how to choose healthy foliage plants for bright indoor and shaded outdoor spaces.'},
+ {
+  slug:'best-fruit-plants-for-home-gardens',
+  title:'Best Fruit Plants for Home Gardens',
+  category:'Fruit Gardening',
+  image:'/images/blog/blog-01.png',
+  excerpt:'Plan a productive home garden by matching fruit plants to your available sunlight, space and care routine.',
+  metaDescription:'Learn how to choose fruit plants for a home garden by considering sunlight, planting space, drainage and ongoing care.',
+  introduction:'A fruit garden can fit a courtyard, terrace or larger yard when plant choice matches the space. Start with the growing conditions you can provide rather than choosing a plant by appearance alone.',
+  sections:[
+   {heading:'Choose for your space and sunlight',body:'Observe how much direct sunlight the planting area receives and check the mature size of each plant before deciding. A sunny open yard can support different choices from a shaded balcony or a container garden. Ask the nursery about a plant’s preferred conditions and whether it is suited to a pot or needs room in the ground.'},
+   {heading:'Prepare the soil and make a care plan',body:'Use a container or planting area with good drainage, and plan regular watering while a new plant establishes. Avoid keeping roots waterlogged. Local weather, soil and variety affect results, so confirm planting and seasonal care guidance for the specific fruit plant you select.'},
+  ],
+ },
+ {
+  slug:'how-to-grow-healthy-plants',
+  title:'How to Grow Healthy Plants',
+  category:'Plant Care',
+  image:'/images/blog/blog-02.png',
+  excerpt:'Build a simple routine around light, watering, drainage and regular observation to help plants thrive.',
+  metaDescription:'A practical plant care guide covering light, watering, drainage and regular checks for healthier garden and indoor plants.',
+  introduction:'Healthy growth begins with a plant placed in conditions that suit it. A few simple checks can help you spot problems early and avoid common care mistakes.',
+  sections:[
+   {heading:'Start with light and drainage',body:'Before planting, check the light needs of the variety and choose a suitable position. For pots, use a container with drainage holes and a potting mix appropriate to the plant. Standing water around roots can cause stress, so make sure excess water can escape.'},
+   {heading:'Water after checking the soil',body:'Watering needs change with the plant, pot size, season and weather. Touch the soil and observe the plant rather than following a rigid daily schedule. Remove dry leaves and look regularly for changes in colour or growth; ask for plant-specific advice when symptoms persist.'},
+  ],
+ },
+ {
+  slug:'ornamental-plants-for-home-gardens',
+  title:'Ornamental Plants for Home Gardens',
+  category:'Garden Ideas',
+  image:'/images/blog/blog-03.png',
+  excerpt:'Combine foliage, colour and plant sizes to create a welcoming garden that suits your available space.',
+  metaDescription:'Explore practical ideas for selecting ornamental plants for home gardens, containers and outdoor spaces.',
+  introduction:'Ornamental plants add shape, foliage and seasonal colour to a garden. A thoughtful mix can make a small entrance, balcony or larger outdoor area feel inviting without overcrowding it.',
+  sections:[
+   {heading:'Plan a balanced plant mix',body:'Consider mature plant size, light exposure and the amount of care you can provide. Pair plants with compatible growing needs and leave enough room for airflow and growth. A mix of foliage shapes and flowering periods can add interest across the year.'},
+   {heading:'Match containers and placement',body:'Use containers with drainage for patios and balconies, and group plants according to their sunlight and watering preferences. Place taller plants where they will not block paths or windows. Ask the nursery which varieties suit your specific space and local conditions.'},
+  ],
+ },
+ {
+  slug:'gardening-tips-for-beginners',
+  title:'Gardening Tips for Beginners',
+  category:'Beginner Gardening',
+  image:'/images/blog/blog-04.png',
+  excerpt:'Make a confident start with a small planting area, suitable varieties and a straightforward care routine.',
+  metaDescription:'Beginner-friendly gardening tips on choosing plants, preparing containers, watering carefully and learning as you grow.',
+  introduction:'A first garden does not need to be complicated. Starting with a manageable number of plants makes it easier to learn what works in your space and build a routine you can maintain.',
+  sections:[
+   {heading:'Begin with a suitable location',body:'Check sunlight, wind exposure and access to water before choosing plants. Select a few varieties that fit those conditions, and ask about their mature size and basic care. Healthy plants with compatible needs are easier to look after together.'},
+   {heading:'Keep care simple and consistent',body:'Use pots with drainage, check soil before watering and remove dead leaves when needed. Make brief notes about changes in light, weather and plant growth. If a plant struggles, review its position and care needs before adding more water or fertiliser.'},
+  ],
+ },
+ {
+  slug:'how-to-maintain-avenue-plants',
+  title:'How to Maintain Avenue Plants',
+  category:'Landscape Gardening',
+  image:'/images/blog/blog-01.png',
+  excerpt:'Plan avenue planting around site conditions, mature size, establishment watering and responsible maintenance.',
+  metaDescription:'A practical overview of planning and caring for avenue plants, including spacing, establishment and ongoing maintenance.',
+  introduction:'Avenue planting needs more planning than choosing plants for a small pot. Site conditions, clearances and long-term maintenance should be considered before planting begins.',
+  sections:[
+   {heading:'Plan for the site and mature growth',body:'Review available space, sunlight, soil and nearby paths or utilities. Check each plant’s expected mature size and suitability for the location, and seek local guidance on safe spacing and permissions before a larger planting project.'},
+   {heading:'Support plants as they establish',body:'New plants need appropriate watering while roots settle, with frequency adjusted to weather and soil drainage. Inspect plants periodically and arrange pruning or other maintenance according to the species and site requirements. For public or roadside projects, coordinate with the responsible local authority.'},
+  ],
+ },
+ {
+  slug:'plant-care-during-summer',
+  title:'Plant Care During Summer',
+  category:'Seasonal Plant Care',
+  image:'/images/blog/blog-02.png',
+  excerpt:'Help plants cope with hot weather by monitoring soil moisture, sunlight and signs of heat stress.',
+  metaDescription:'Summer plant care tips for checking soil moisture, managing strong sunlight and monitoring plants during hot weather.',
+  introduction:'Hot, dry or windy weather can change how quickly containers and garden soil lose moisture. Regular observation helps you respond to conditions without overwatering.',
+  sections:[
+   {heading:'Check moisture before watering',body:'Feel the soil and check containers more often during hot periods, while still allowing excess water to drain away. Water needs vary by plant and pot, so avoid using one schedule for every variety. Watering earlier in the day can help plants take up moisture before peak heat.'},
+   {heading:'Reduce avoidable heat stress',body:'Know whether a plant prefers full sun or some protection during the hottest part of the day. Keep pots from drying too quickly, remove damaged foliage when appropriate and watch for wilting or leaf changes. Ask for variety-specific advice if a plant’s condition does not improve.'},
+  ],
+ },
 ]
+articles.forEach((article) => { article.image = toWebp(article.image) })
 export const gallery = [
  '/images/gallery/gallery-01.png',
  '/images/gallery/gallery-02.png',
@@ -58,4 +137,4 @@ export const gallery = [
  '/images/gallery/gallery-22.png',
  '/images/gallery/gallery-23.png',
  '/images/gallery/gallery-24.png'
-]
+].map(toWebp)
