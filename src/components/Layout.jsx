@@ -60,7 +60,7 @@ export function WhatsAppFloat(){
    <PhoneCall size={22} strokeWidth={2.2}/>
   </a>
   <a href={waLink('Hello Sri Ramanjaneya Nursery, I would like to know more about your plants.')} target="_blank" rel="noopener noreferrer" aria-label="Chat with Sri Ramanjaneya Nursery on WhatsApp" title="Chat on WhatsApp" className="grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-[#37e77c] to-[#16a34a] text-white shadow-[0_12px_32px_rgba(23,61,43,.28)] ring-2 ring-white/90 transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(23,61,43,.35)] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#25D366]">
-   <img src="/images/whatsapp-icon.png" alt="" className="h-14 w-14 rounded-full object-cover"/>
+   <WhatsAppIcon className="h-8 w-8"/>
   </a>
  </div>
 }
