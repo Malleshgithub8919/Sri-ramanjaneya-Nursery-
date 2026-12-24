@@ -5,7 +5,15 @@ import { PageIntro, Reveal, ImageBand } from '../components/Shared'
 import { gallery, articles, branches } from '../data/content'
 import { waLink } from '../components/Layout'
 import { OptimizedImage } from '../components/OptimizedImage'
+const aboutBanners=['/images/about-banner.png','/images/about-banner-festival.png']
 export function About(){
+ const [activeBanner,setActiveBanner]=useState(0)
+ useEffect(()=>{
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+  const timer=window.setInterval(()=>setActiveBanner((current)=>(current+1)%aboutBanners.length),2500)
+  return ()=>window.clearInterval(timer)
+ },[])
+
  const offerings=[
   {title:'Fruit Plants',text:'A variety of fruit-bearing plants for homes, farms and gardens.'},
   {title:'Ornamental Plants',text:'Beautiful plants to enhance gardens and outdoor spaces.'},
@@ -14,7 +22,7 @@ export function About(){
   {title:'Garden Plants',text:'Greenery for homes, commercial spaces and landscape projects.'}
  ]
  return <>
-  <PageIntro image="/images/about-banner.png" eyebrow="Our roots" title={<>A passion for plants.<br/><em>A love for life.</em></>} description="Quality plants, honest guidance and a commitment to help every space grow greener."/>
+  <PageIntro image={aboutBanners[activeBanner]} eyebrow="Our roots" title={<>A passion for plants.<br/><em>A love for life.</em></>} description="Quality plants, honest guidance and a commitment to help every space grow greener."/>
   <section className="section-pad">
    <div className="container-site grid md:grid-cols-2 gap-14 items-center">
     <Reveal><div className="image-wrap aspect-4/3 max-h-147.5"><OptimizedImage className="plant-image object-contain!" src="/images/about-nursery.webp" alt="Sri Ramanjaneya Nursery sign and plant fields"/></div></Reveal>

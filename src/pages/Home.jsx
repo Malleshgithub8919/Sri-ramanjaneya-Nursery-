@@ -1,10 +1,32 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Sprout, Sun, Flower2 } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Sprout, Sun, Flower2 } from 'lucide-react'
 import { plants, articles, branches } from '../data/content'
 import { PlantCard, Reveal, SectionHeading } from '../components/Shared'
 import { OptimizedImage } from '../components/OptimizedImage'
+
+const homeBanners = [
+ {src:'/images/home-banner.webp',alt:'Sri Ramanjaneya Nursery and its plant collection',width:'1536',height:'768'},
+ {src:'/images/home-banner-festival.png',alt:'Sri Ramanjaneya Nursery banner with Hanuman, nursery plants, contact details and branch locations',width:'1344',height:'756'},
+]
+
+function HomeBanner(){
+ const [activeBanner,setActiveBanner]=useState(0)
+
+ useEffect(()=>{
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+  const timer=window.setInterval(()=>setActiveBanner((current)=>(current+1)%homeBanners.length),3500)
+  return ()=>window.clearInterval(timer)
+ },[])
+
+ const showBanner=(index)=>setActiveBanner((index+homeBanners.length)%homeBanners.length)
+ const banner=homeBanners[activeBanner]
+
+ return <section className="overflow-hidden bg-[#173d2b]" aria-label="Sri Ramanjaneya Nursery introduction"><h1 className="sr-only">Plant Nursery in Kadiyam, Andhra Pradesh</h1><OptimizedImage src={banner.src} alt={banner.alt} width={banner.width} height={banner.height} loading={activeBanner===0?'eager':'lazy'} fetchPriority={activeBanner===0?'high':undefined} className="block w-full h-auto"/><div className="flex items-center justify-center gap-3 bg-[#173d2b] py-2" aria-label="Banner slide controls"><button type="button" onClick={()=>showBanner(activeBanner-1)} aria-label="Previous banner" className="grid h-8 w-8 place-items-center rounded-full text-white hover:bg-white/15 focus-visible:outline-white"><ChevronLeft size={18}/></button>{homeBanners.map((item,index)=><button key={item.src} type="button" onClick={()=>showBanner(index)} aria-label={`Show banner ${index+1}`} aria-current={activeBanner===index?'true':undefined} className={`h-2.5 rounded-full transition-all ${activeBanner===index?'w-7 bg-white':'w-2.5 bg-white/50 hover:bg-white/80'}`}/>) }<button type="button" onClick={()=>showBanner(activeBanner+1)} aria-label="Next banner" className="grid h-8 w-8 place-items-center rounded-full text-white hover:bg-white/15 focus-visible:outline-white"><ChevronRight size={18}/></button></div></section>
+}
+
 export default function Home(){return <>
-<section className="overflow-hidden bg-[#173d2b]" aria-label="Sri Ramanjaneya Nursery introduction"><h1 className="sr-only">Plant Nursery in Kadiyam, Andhra Pradesh</h1><OptimizedImage src="/images/home-banner.webp" alt="Sri Ramanjaneya Nursery and its plant collection" width="1536" height="768" loading="eager" fetchPriority="high" className="block w-full h-auto"/></section>
+<HomeBanner/>
 <section id="welcome" className="section-pad bg-[#faf9f5]"><div className="container-site grid md:grid-cols-2 gap-14 items-center"><Reveal><div className="relative"><div className="image-wrap aspect-4/3 md:aspect-5/4 max-h-130 rounded-sm border-4 border-white shadow-[0_18px_45px_rgba(35,75,53,.12)]"><OptimizedImage className="plant-image" src="/images/nursery-welcome.webp" alt="Sri Ramanjaneya Nursery entrance, sign board and plants"/></div></div></Reveal><Reveal delay={.12}><div className="inline-flex items-center rounded-full bg-[#e9eddf] px-4 py-2 text-[10px] tracking-[.18em] uppercase font-bold text-[#234b35] mb-5"><span className="mr-2 h-2 w-2 rounded-full bg-[#8b774e]"/>Welcome to Our Nursery</div><h2 className="display-title text-[#234b35]">About <em className="text-[#8b774e]">Sri Ramanjaneya<br/>Nursery</em></h2><p className="text-[#78847a] leading-7 mt-7">We welcome you to Sri Ramanjaneya Nursery, Kadiyam - a local nursery for healthy fruit, ornamental, flowering, indoor, outdoor and avenue plants. We also provide guidance for homes, gardens and landscapes.</p><div className="mt-7 grid sm:grid-cols-2 gap-3"><div className="border-l-4 border-[#8b774e] bg-[#f0f2eb] px-4 py-3"><p className="text-[10px] uppercase tracking-[.16em] text-[#78847a]">Contact person</p><p className="font-bold text-[#234b35] mt-1">Karri Venkateswara Rao</p></div><div className="border-l-4 border-[#8b774e] bg-[#f0f2eb] px-4 py-3"><p className="text-[10px] uppercase tracking-[.16em] text-[#78847a]">Location</p><p className="font-bold text-[#234b35] mt-1">Kadiyam, Andhra Pradesh</p></div></div><div className="flex flex-wrap items-center gap-3 mt-8"><Link to="/plants" className="btn-primary">Explore plants <ArrowRight size={16}/></Link><Link to="/contact" className="btn-outline">Visit or contact us <ArrowRight size={16}/></Link></div></Reveal></div></section>
 <section className="bg-[#f0f2eb] section-pad"><div className="container-site"><SectionHeading eyebrow="Find your green" title="Plants for every space" copy="From leafy indoor companions to colourful blooms and fruit-bearing favourites, find a plant that feels right for you." link="View all plants"/><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">{plants.slice(0,4).map((p,i)=><Reveal key={p.id} delay={i*.06}><PlantCard plant={p}/></Reveal>)}</div></div></section>
 <section className="bg-[#faf9f5] section-pad"><div className="container-site"><div className="mb-10"><p className="eyebrow mb-4">Across the region</p><h2 className="serif text-4xl md:text-5xl text-[#234b35] border-l-4 border-[#b08a5b] pl-5">Four branches, one growing family</h2><p className="text-sm text-[#78847a] mt-4 max-w-xl leading-6">Contact us about our named branch locations around Kadiyam before planning a visit.</p></div><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">{branches.map((branch,i)=><Reveal key={branch.name} delay={i*.07}><Link to="/contact" className="group relative block min-h-44 rounded-sm border border-[#d8dfd2] bg-[#eef2e7] px-7 py-6 overflow-hidden shadow-[0_10px_28px_rgba(35,75,53,.07)] hover:border-[#234b35] hover:bg-[#234b35] hover:text-white hover:-translate-y-1 transition duration-300"><span className="inline-grid w-10 h-10 place-items-center rounded-full bg-[#234b35] text-white text-xs font-bold tracking-[.12em] group-hover:bg-[#dce7cc] group-hover:text-[#234b35] transition">{branch.icon}</span><h3 className="serif text-3xl mt-7 text-[#234b35] group-hover:text-white transition">{branch.name}</h3><p className="text-xs text-[#78847a] mt-2 group-hover:text-white/70 transition">Call to confirm address</p><span className="absolute right-6 bottom-5 text-2xl text-[#234b35]/35 group-hover:text-white/70 transition">↗</span></Link></Reveal>)}</div></div></section>
